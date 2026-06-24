@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藏文词典翻译平台 · Tibetan Dictionary</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">༄</span>
+      <h1>藏文词典翻译平台</h1>
+      <span class="logo-sub">བོད་སྐད་ཚིག་མཛོད།</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="learn">📖 学习</button>
+      <button class="tab-btn" data-tab="read">📚 阅读</button>
+      <button class="tab-btn" data-tab="search">🔍 搜索翻译</button>
+    </nav>
+  </header>
+
+  <!-- ==================== 学习页面 ==================== -->
+  <main id="learn-page" class="page active">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>📖 学习内容</h3>
+        <ul class="learn-menu">
+          <li class="learn-menu-item active" data-view="alphabet">ཀ 字母表</li>
+          <li class="learn-menu-item" data-view="flashcards">🂠 词汇卡片</li>
+          <li class="learn-menu-divider"></li>
+          <li class="learn-menu-item" data-view="greetings">👋 问候语</li>
+          <li class="learn-menu-item" data-view="numbers">🔢 数字</li>
+          <li class="learn-menu-item" data-view="family">👨‍👩‍👧‍👦 家庭成员</li>
+          <li class="learn-menu-item" data-view="animals">🐾 动物</li>
+          <li class="learn-menu-item" data-view="food">🍜 食物</li>
+          <li class="learn-menu-item" data-view="body">🦵 身体部位</li>
+          <li class="learn-menu-item" data-view="colors">🎨 颜色</li>
+          <li class="learn-menu-item" data-view="nature">🏔️ 自然</li>
+          <li class="learn-menu-item" data-view="time">📅 时间</li>
+          <li class="learn-menu-item" data-view="daily">🏠 日常物品</li>
+          <li class="learn-menu-item" data-view="verbs">🏃 常用动词</li>
+          <li class="learn-menu-item" data-view="adjectives">✨ 常用形容词</li>
+          <li class="learn-menu-item" data-view="places">📍 地点</li>
+        </ul>
+      </div>
+      <!-- 生词本迷你面板 -->
+      <div class="sidebar-section sidebar-wordbook">
+        <h3>⭐ 我的生词本</h3>
+        <div id="sidebar-wordbook-count" class="wordbook-mini">
+          收藏 <strong id="wb-count">0</strong> 个词汇
+        </div>
+        <button class="btn btn-outline btn-small btn-block" onclick="App.showWordbook()">
+          📒 查看生词本
+        </button>
+      </div>
+    </aside>
+
+    <section class="content-area" id="learn-content">
+      <!-- JS 动态渲染 -->
+    </section>
+  </main>
+
+  <!-- ==================== 阅读页面 ==================== -->
+  <main id="read-page" class="page">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>📚 阅读内容</h3>
+        <ul class="learn-menu" id="read-menu">
+          <li class="learn-menu-item active" data-read="proverbs">💬 藏文谚语</li>
+          <li class="learn-menu-divider"></li>
+        </ul>
+      </div>
+    </aside>
+    <section class="content-area" id="read-content">
+      <!-- JS 动态渲染 -->
+    </section>
+  </main>
+
+  <!-- ==================== 搜索页面 ==================== -->
+  <main id="search-page" class="page">
+    <div class="search-container">
+      <div class="search-box-wrapper">
+        <input type="text" id="search-input" class="search-input"
+               placeholder="输入藏文 / 中文 / 英文 / 威利转写 搜索…"
+               autocomplete="off">
+        <button id="search-btn" class="search-btn">🔍 搜索</button>
+      </div>
+      <div id="search-suggestions" class="search-suggestions"></div>
+      <div class="search-result-header">
+        <span id="result-count"></span>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div id="search-empty" class="search-empty" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <p>未找到匹配的词汇</p>
+        <p class="empty-hint">尝试其他关键词或查看学习页面的词汇列表</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 生词本弹窗 ==================== -->
+  <div id="wordbook-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" onclick="document.getElementById('wordbook-modal').style.display='none'">&times;</button>
+      <div class="wordbook-modal-header">
+        <h2>⭐ 我的生词本</h2>
+        <p id="wordbook-stats">收藏了 0 个词汇</p>
+        <div class="wordbook-actions">
+          <button class="btn btn-outline btn-small" onclick="App.exportWordbook()">📥 导出</button>
+          <button class="btn btn-outline btn-small" onclick="App.clearWordbook()">🗑️ 清空</button>
+        </div>
+      </div>
+      <div class="wordbook-list" id="wordbook-list">
+        <div class="wordbook-empty">
+          <p>✨ 还没有收藏任何词汇</p>
+          <p class="empty-hint">在学习或搜索页面点击词汇旁边的 ⭐ 即可收藏</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 词汇详情弹窗 ==================== -->
+  <div id="word-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

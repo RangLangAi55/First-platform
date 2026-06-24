@@ -1,0 +1,12 @@
+# 截图文件
+preview-*.png
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
